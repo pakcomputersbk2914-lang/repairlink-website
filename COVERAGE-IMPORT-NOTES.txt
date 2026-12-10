@@ -1,0 +1,1 @@
+Location directory seed pages are intentionally noindex. Import the current service-by-ZIP data using generate_coverage_pages.py. Do not publish or index pages for unverified service areas. The sample CSV is schema-only.

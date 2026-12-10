@@ -1,0 +1,3 @@
+service,state_slug,city_slug,city_name,state_code,zip,neighborhoods
+plumbing,washington,seattle,Seattle,WA,98115,"Green Lake;University District"
+hvac,texas,austin,Austin,TX,78704,"South Congress;Bouldin Creek"
