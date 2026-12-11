@@ -1,0 +1,68 @@
+
+name: Clean Extra Coverage Folders
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Remove extra folders
+        run: |
+          python3 - <<'PY'
+          import shutil
+          from pathlib import Path
+
+          root = Path(".")
+
+          states = """
+          alabama alaska arizona arkansas california colorado
+          connecticut delaware district-of-columbia florida georgia
+          hawaii idaho illinois indiana iowa kansas kentucky louisiana
+          maine maryland massachusetts michigan minnesota mississippi
+          missouri montana nebraska nevada new-hampshire new-jersey
+          new-mexico new-york north-carolina north-dakota ohio
+          oklahoma oregon pennsylvania rhode-island south-carolina
+          south-dakota tennessee texas utah vermont virginia washington
+          west-virginia wisconsin wyoming
+          """.split()
+
+          services = [
+              "plumbing", "hvac", "roofing", "electrical",
+              "garage-door", "fire-damage-restoration"
+          ]
+
+          for name in services + states:
+              path = root / name
+              if path.is_dir():
+                  shutil.rmtree(path)
+                  print("Removed:", path)
+
+          base = root / "service-areas"
+          keep = set(services) | {"index.html"}
+
+          if base.is_dir():
+              for item in base.iterdir():
+                  if item.name not in keep:
+                      if item.is_dir():
+                          shutil.rmtree(item)
+                      else:
+                          item.unlink()
+                      print("Removed:", item)
+
+          PY
+
+      - name: Commit cleanup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove extra coverage folders" || echo "Nothing to clean"
+          git push
