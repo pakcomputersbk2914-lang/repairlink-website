@@ -4,20 +4,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Service Areas by Service and ZIP Code | RepairLink</title>
-<meta name="description" content="Browse service-specific ZIP-code coverage for Plumbing, HVAC, Roofing, Garage Door, Electrical, and Fire Damage Removal across the United States.">
+
+<title>RepairLink | Home Services Information & Local Provider Connections</title>
+<meta name="description" content="Explore plumbing, HVAC, roofing, garage door, electrical, and fire damage removal information. Connect with independent local home service providers through RepairLink.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://repairlink.store/service-areas/">
+<link rel="canonical" href="https://repairlink.store/">
 <meta name="theme-color" content="#102b46">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/styles.css">
+
+<style>
+:root {
+  --navy:#102b46;
+  --blue:#1769aa;
+  --light:#f3f7fb;
+  --text:#34465a;
+  --muted:#68798b;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0;color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a {text-decoration:none}
+.container {width:min(1160px,92%);margin:auto}
+.header {position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px rgba(16,43,70,.08)}
+.nav {min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo {font-size:29px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+.logo span {color:#2483cf}
+.navlinks {display:flex;align-items:center;gap:25px}
+.navlinks a {font-size:14px;font-weight:600;color:#34465a}
+.navlinks a:hover {color:var(--blue)}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1675bd;color:white;padding:14px 23px;border-radius:7px;font-weight:700;white-space:nowrap}
+.btn:hover {background:#105b96;color:white}
+.menu-btn {display:none}
+.hero {position:relative;overflow:hidden;background:linear-gradient(120deg,#102b46 0%,#164d79 60%,#247db5 100%);color:#fff;padding:100px 0 92px}
+.hero:after {content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025)}
+.hero-content {position:relative;z-index:1;max-width:760px}
+.eyebrow {display:inline-block;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:30px;color:#d9edff;font-size:12px;font-weight:700;letter-spacing:1.3px}
+.hero h1 {font-size:clamp(38px,5.5vw,62px);line-height:1.08;letter-spacing:-1.7px;margin:24px 0 20px;color:white}
+.hero p {font-size:18px;line-height:1.8;color:#e0edf8;max-width:680px}
+.hero-actions {display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn-white {background:white;color:var(--navy)}
+.btn-white:hover {background:#eaf3fa;color:var(--navy)}
+.btn-outline {border:1px solid rgba(255,255,255,.65);color:white;background:transparent}
+.btn-outline:hover {background:rgba(255,255,255,.1);color:white}
+.trust-strip {background:#fff;padding:24px 0;border-bottom:1px solid #e8edf2}
+.trust-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.trust-item strong {display:block;color:var(--navy);font-size:15px;margin-bottom:5px}
+.trust-item span {font-size:13px;color:var(--muted)}
+.section {padding:78px 0}
+.section-alt {background:var(--light)}
+.section-head {text-align:center;max-width:760px;margin:0 auto 42px}
+.tag {display:inline-block;color:#1675bd;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px}
+.section-head h2 {font-size:clamp(28px,4vw,39px);color:var(--navy);line-height:1.2;margin:0 0 15px}
+.section-head p {font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+.service-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card {background:white;border:1px solid #e5ebf1;border-radius:13px;padding:29px 25px;box-shadow:0 7px 25px rgba(16,43,70,.045);transition:.2s}
+.service-card:hover {transform:translateY(-5px);box-shadow:0 13px 30px rgba(16,43,70,.1)}
+.service-icon {width:53px;height:53px;border-radius:12px;background:#eaf4fc;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:20px}
+.service-card h3 {font-size:21px;color:var(--navy);margin:0 0 12px}
+.service-card p {font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 18px}
+.service-card a {font-size:14px;font-weight:700;color:#1675bd}
+.service-card a:hover {text-decoration:underline}
+.steps {display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step {text-align:center;padding:30px 22px;background:#fff;border-radius:12px;border:1px solid #e5ebf1}
+.step-number {width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;border-radius:50%;background:#e8f3fc;color:#1769aa;font-size:20px;font-weight:800}
+.step h3 {color:var(--navy);font-size:19px;margin:0 0 10px}
+.step p {color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.area-panel {background:linear-gradient(120deg,#102b46,#1b5b8b);padding:48px;border-radius:16px;color:white;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.area-panel h2 {font-size:30px;margin:0 0 12px;color:white}
+.area-panel p {line-height:1.8;color:#e0edf8;margin:0;max-width:650px}
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-copy h2 {font-size:36px;color:var(--navy);line-height:1.2;margin:0 0 18px}
+.about-copy p {line-height:1.85;color:var(--muted)}
+.about-points {display:grid;gap:13px;margin-top:22px}
+.about-point {display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--text);line-height:1.6}
+.check {color:#1680c8;font-weight:800}
+.about-visual {background:linear-gradient(145deg,#eaf4fc,#d6e9f8);border-radius:16px;min-height:310px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px}
+.about-visual .big-mark {font-size:72px;font-weight:900;color:#1769aa;letter-spacing:-5px}
+.about-visual p {color:var(--navy);font-weight:700;font-size:17px}
+.cta {background:#eef5fb;text-align:center;padding:65px 20px}
+.cta h2 {font-size:34px;color:var(--navy);margin:0 0 15px}
+.cta p {color:var(--muted);line-height:1.8;max-width:680px;margin:0 auto 25px}
+.footer {background:#0d2339;color:#d4e0eb;padding:60px 0 22px}
+.footer .logo {color:#fff}
+.footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
+.footer-grid h3 {color:#fff;font-size:16px;margin:0 0 18px}
+.footer-grid p {font-size:13px;line-height:1.8;color:#c0cfdd}
+.footer-grid a:not(.logo) {display:block;color:#c0cfdd;font-size:13px;margin:0 0 12px}
+.footer-grid a:hover {color:#fff}
+.footer .small {font-size:12px;color:#aebfd0}
+.footer-bottom {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #34495d;margin-top:35px;padding-top:20px;font-size:12px;color:#aebfd0}
+.skip {position:absolute;left:-9999px}
+.skip:focus {left:10px;top:10px;background:white;padding:10px;z-index:100}
+@media(max-width:850px) {
+ .navlinks {gap:13px}
+ .navlinks a {font-size:12px}
+ .nav>.btn {padding:12px 14px}
+ .footer-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px) {
+ .nav {min-height:68px;flex-wrap:wrap}
+ .logo {font-size:26px}
+ .menu-btn {display:block;border:0;background:#edf4fa;color:var(--navy);font-size:23px;border-radius:6px;padding:7px 11px;cursor:pointer;margin-left:auto}
+ .nav>.btn {padding:10px 13px;font-size:13px}
+ .navlinks {display:none;order:4;width:100%;padding:10px 0 18px;flex-direction:column;align-items:flex-start;gap:0}
+ .navlinks.open {display:flex}
+ .navlinks a {width:100%;padding:12px 4px;border-top:1px solid #edf1f5;font-size:14px}
+ .hero {padding:70px 0}
+ .hero p {font-size:16px}
+ .trust-grid {grid-template-columns:1fr;gap:17px}
+ .section {padding:58px 0}
+ .service-grid,.steps {grid-template-columns:1fr}
+ .area-panel {padding:30px 24px;align-items:flex-start;flex-direction:column}
+ .area-panel h2 {font-size:26px}
+ .about-grid {grid-template-columns:1fr;gap:25px}
+ .about-copy h2 {font-size:30px}
+ .footer-grid {grid-template-columns:1fr;gap:25px}
+ .footer-bottom {flex-direction:column}
+}
+</style>
+
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Service Areas by Service and ZIP Code",
-  "url": "https://repairlink.store/service-areas/",
-  "description": "Browse service-specific ZIP-code coverage for Plumbing, HVAC, Roofing, Garage Door, Electrical, and Fire Damage Removal across the United States."
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"RepairLink",
+ "url":"https://repairlink.store/",
+ "description":"Home services information and connections with independent local providers."
 }
 </script>
 </head>
@@ -26,141 +140,249 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="header">
-  <div class="container nav">
-    <a class="logo" href="/">Repair<span>Link</span></a>
-    <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
-
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/about/">About</a>
-      <a href="/services/">Services</a>
-      <a href="/service-areas/">Service Areas</a>
-      <a href="/resources/">Resources</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-
-    <a class="btn" href="tel:+12025550100">Call Now <span>↗</span></a>
-  </div>
+ <div class="container nav">
+  <a class="logo" href="/">Repair<span>Link</span></a>
+  <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="navlinks" aria-label="Main navigation">
+   <a href="/">Home</a>
+   <a href="/about/">About</a>
+   <a href="/services/">Services</a>
+   <a href="/service-areas/">Service Areas</a>
+   <a href="/resources/">Resources</a>
+   <a href="/contact/">Contact</a>
+  </nav>
+  <a class="btn" href="tel:+12025550100">Call Now ↗</a>
+ </div>
 </header>
 
 <main id="main">
 
-  <section class="pagehero">
-    <div class="container">
-      <div class="crumb"><a href="/">Home</a> / <a href="/service-areas/">Service Areas</a></div>
-      <h1>Service Areas by Service and ZIP Code</h1>
-      <p>Browse service-specific ZIP-code coverage for Plumbing, HVAC, Roofing, Garage Door, Electrical, and Fire Damage Removal. Service availability varies by location and provider.</p>
-    </div>
-  </section>
+<section class="hero">
+ <div class="container">
+  <div class="hero-content">
+   <span class="eyebrow">HOME SERVICES INFORMATION & LOCAL CONNECTIONS</span>
+   <h1>Find the Right Help for Your Home Service Needs</h1>
+   <p>Explore helpful information about common home services and connect with independent local providers for your next home project.</p>
+   <div class="hero-actions">
+    <a class="btn btn-white" href="/services/">Explore Our Services →</a>
+    <a class="btn btn-outline" href="/service-areas/">Browse Service Areas</a>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <section class="section">
-    <div class="container content">
+<section class="trust-strip">
+ <div class="container trust-grid">
+  <div class="trust-item">
+   <strong>Multiple Home Services</strong>
+   <span>Explore different service categories</span>
+  </div>
+  <div class="trust-item">
+   <strong>Location-Based Information</strong>
+   <span>Browse listed areas by service and ZIP code</span>
+  </div>
+  <div class="trust-item">
+   <strong>Independent Local Providers</strong>
+   <span>Confirm service details directly with providers</span>
+  </div>
+ </div>
+</section>
 
-      <div class="section-head">
-        <span class="tag">SERVICE-SPECIFIC COVERAGE</span>
-        <h2>Coverage varies by service and ZIP code</h2>
-        <p>Choose a service to explore its listed coverage areas. A location listed for one service is not automatically listed for another. Call to confirm current availability with an independent local provider.</p>
-      </div>
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="tag">EXPLORE OUR SERVICES</span>
+   <h2>Home Services Information in One Place</h2>
+   <p>Learn about common home service needs and explore the service categories available through RepairLink.</p>
+  </div>
 
-      <div class="cards">
+  <div class="service-grid">
 
-        <article class="card">
-          <h3><a href="/service-areas/plumbing/">Plumbing</a></h3>
-          <p>24,268 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/plumbing/">Browse Plumbing areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">🔧</div>
+    <h3>Plumbing</h3>
+    <p>Explore information about plumbing repairs, leaks, drains, fixtures, and common household plumbing needs.</p>
+    <a href="/services/plumbing/">Explore Plumbing →</a>
+   </article>
 
-        <article class="card">
-          <h3><a href="/service-areas/hvac/">HVAC</a></h3>
-          <p>20,711 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/hvac/">Browse HVAC areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">❄️</div>
+    <h3>HVAC</h3>
+    <p>Learn about heating, ventilation, air conditioning, system maintenance, and indoor comfort.</p>
+    <a href="/services/hvac/">Explore HVAC →</a>
+   </article>
 
-        <article class="card">
-          <h3><a href="/service-areas/roofing/">Roofing</a></h3>
-          <p>20,337 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/roofing/">Browse Roofing areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">🏠</div>
+    <h3>Roofing</h3>
+    <p>Discover information about roof inspections, repairs, replacement, materials, and weather protection.</p>
+    <a href="/services/roofing/">Explore Roofing →</a>
+   </article>
 
-        <article class="card">
-          <h3><a href="/service-areas/garage-door/">Garage Door</a></h3>
-          <p>3,914 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/garage-door/">Browse Garage Door areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">🚪</div>
+    <h3>Garage Door</h3>
+    <p>Explore garage door information covering common repairs, openers, springs, and maintenance.</p>
+    <a href="/services/garage-door/">Explore Garage Door →</a>
+   </article>
 
-        <article class="card">
-          <h3><a href="/service-areas/electrical/">Electrical</a></h3>
-          <p>17,930 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/electrical/">Browse Electrical areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">⚡</div>
+    <h3>Electrical</h3>
+    <p>Find general information about electrical systems, lighting, outlets, wiring, and common electrical needs.</p>
+    <a href="/services/electrical/">Explore Electrical →</a>
+   </article>
 
-        <article class="card">
-          <h3><a href="/service-areas/fire-damage-restoration/">Fire Damage Removal</a></h3>
-          <p>19,887 ZIP codes in the coverage records.</p>
-          <a class="arrow" href="/service-areas/fire-damage-restoration/">Browse Fire Damage Removal areas →</a>
-        </article>
+   <article class="service-card">
+    <div class="service-icon">🔥</div>
+    <h3>Fire Damage Removal</h3>
+    <p>Learn about fire-related cleanup, smoke residue, damaged materials, and restoration considerations.</p>
+    <a href="/services/fire-damage-restoration/">Explore Fire Damage →</a>
+   </article>
 
-      </div>
+  </div>
+ </div>
+</section>
 
-      <div class="notice" style="margin-top:28px">
-        <strong>Coverage snapshot:</strong> December 10, 2026. The coverage information reflects records available for this website project on that date. Coverage can change, and a listed ZIP code does not guarantee current provider availability or job acceptance. Always confirm directly before making service arrangements.
-      </div>
+<section class="section section-alt">
+ <div class="container">
+  <div class="section-head">
+   <span class="tag">HOW IT WORKS</span>
+   <h2>A Simple Way to Explore Home Services</h2>
+   <p>RepairLink helps visitors explore service information and find a way to contact independent local providers.</p>
+  </div>
 
-    </div>
-  </section>
+  <div class="steps">
+   <article class="step">
+    <div class="step-number">1</div>
+    <h3>Explore a Service</h3>
+    <p>Choose a home service category and review useful information about common service needs.</p>
+   </article>
+   <article class="step">
+    <div class="step-number">2</div>
+    <h3>Check Your Area</h3>
+    <p>Browse listed service areas by state, city, and ZIP code where coverage information is available.</p>
+   </article>
+   <article class="step">
+    <div class="step-number">3</div>
+    <h3>Contact a Provider</h3>
+    <p>Call to discuss your needs and confirm availability, qualifications, pricing, and scheduling directly.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="area-panel">
+   <div>
+    <span class="tag" style="color:#b9e1ff">SERVICE AREA DIRECTORY</span>
+    <h2>Explore Service Areas by ZIP Code</h2>
+    <p>Browse available coverage information for Plumbing, HVAC, Roofing, Garage Door, Electrical, and Fire Damage Removal. Coverage varies by service and location.</p>
+   </div>
+   <a class="btn btn-white" href="/service-areas/">View Service Areas →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section section-alt">
+ <div class="container about-grid">
+  <div class="about-copy">
+   <span class="tag">ABOUT REPAIRLINK</span>
+   <h2>Helpful Home Service Information and Local Connections</h2>
+   <p>RepairLink is an informational and referral website designed to help people explore common home service categories and connect with independent local providers.</p>
+   <p>Our service guides and coverage directories make it easier to understand different home service needs and explore location-based information.</p>
+
+   <div class="about-points">
+    <div class="about-point"><span class="check">✓</span><span>Information across multiple home service categories.</span></div>
+    <div class="about-point"><span class="check">✓</span><span>Service-area directories organized by location.</span></div>
+    <div class="about-point"><span class="check">✓</span><span>Connections with independent local providers.</span></div>
+   </div>
+   <p><a class="btn" href="/about/">Learn More About RepairLink →</a></p>
+  </div>
+
+  <div class="about-visual">
+   <div>
+    <div class="big-mark">R<span style="color:#102b46">L</span></div>
+    <p>Information. Services. Local Connections.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="container">
+  <span class="tag">GET STARTED</span>
+  <h2>Explore Your Home Service Options</h2>
+  <p>Browse service information or contact us to learn more about RepairLink. Always confirm current service availability and arrangements directly with the independent provider.</p>
+  <a class="btn" href="/services/">Explore Services →</a>
+  <a class="btn" style="margin-left:8px" href="/contact/">Contact Us</a>
+ </div>
+</section>
 
 </main>
 
 <footer class="footer">
-  <div class="container">
+ <div class="container">
+  <div class="footer-grid">
 
-    <div class="footer-grid">
+   <div>
+    <a class="logo" href="/">Repair<span>Link</span></a>
+    <p>Clear information about common home-service needs and a way to connect with independent local providers.</p>
+    <p class="small">RepairLink is an informational and referral website, not a contractor. We connect visitors with independent local service providers. Providers are responsible for their own services, availability, qualifications, pricing, scheduling, and work. RepairLink does not perform or guarantee home-service work.</p>
+   </div>
 
-      <div>
-        <a class="logo" href="/" style="color:#fff">Repair<span>Link</span></a>
-        <p>Clear information about common home-service needs and a way to connect with independent local providers.</p>
-        <p class="small">RepairLink is an informational and referral website, not a contractor. We connect visitors with independent local service providers. Providers are responsible for their own services, availability, qualifications, pricing, scheduling, and work. RepairLink does not perform or guarantee home-service work.</p>
-      </div>
+   <div>
+    <h3>Explore Services</h3>
+    <a href="/services/plumbing/">Plumbing</a>
+    <a href="/services/hvac/">HVAC</a>
+    <a href="/services/roofing/">Roofing</a>
+    <a href="/services/garage-door/">Garage Door</a>
+    <a href="/services/electrical/">Electrical</a>
+    <a href="/services/fire-damage-restoration/">Fire Damage Removal</a>
+   </div>
 
-      <div>
-        <h3>Explore services</h3>
-        <a href="/services/plumbing/">Plumbing</a>
-        <a href="/services/hvac/">HVAC</a>
-        <a href="/services/roofing/">Roofing</a>
-        <a href="/services/garage-door/">Garage Door</a>
-        <a href="/services/electrical/">Electrical</a>
-        <a href="/services/fire-damage-restoration/">Fire Damage Removal</a>
-      </div>
+   <div>
+    <h3>Company</h3>
+    <a href="/about/">About RepairLink</a>
+    <a href="/how-it-works/">How It Works</a>
+    <a href="/service-areas/">Service Areas</a>
+    <a href="/contact/">Contact</a>
+   </div>
 
-      <div>
-        <h3>Company</h3>
-        <a href="/about/">About RepairLink</a>
-        <a href="/how-it-works/">How It Works</a>
-        <a href="/service-areas/">Service Areas</a>
-        <a href="/contact/">Contact</a>
-      </div>
-
-      <div>
-        <h3>Information</h3>
-        <a href="/resources/">Homeowner Resources</a>
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Use</a>
-        <a href="/accessibility/">Accessibility</a>
-        <a href="/disclaimer/">Disclaimer</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span data-year></span> RepairLink. All rights reserved.</span>
-      <span>Confirm ZIP code and service availability directly with the provider.</span>
-    </div>
+   <div>
+    <h3>Information</h3>
+    <a href="/resources/">Homeowner Resources</a>
+    <a href="/privacy-policy/">Privacy Policy</a>
+    <a href="/terms/">Terms of Use</a>
+    <a href="/accessibility/">Accessibility</a>
+    <a href="/disclaimer/">Disclaimer</a>
+   </div>
 
   </div>
+
+  <div class="footer-bottom">
+   <span>© <span data-year></span> RepairLink. All rights reserved.</span>
+   <span>Service availability varies by ZIP code and provider.</span>
+  </div>
+ </div>
 </footer>
 
 <script>
-document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
+document.querySelectorAll('[data-year]').forEach(function(el) {
+ el.textContent = new Date().getFullYear();
+});
+
+const menuButton = document.querySelector('.menu-btn');
+const navigation = document.querySelector('.navlinks');
+
+if (menuButton && navigation) {
+ menuButton.addEventListener('click', function() {
+  const isOpen = navigation.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+ });
+}
 </script>
 <script src="/assets/js/main.js" defer></script>
 
