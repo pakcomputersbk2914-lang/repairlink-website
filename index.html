@@ -27,6 +27,7 @@ html {scroll-behavior:smooth}
 body {margin:0;color:var(--text);font-family:Arial,Helvetica,sans-serif}
 a {text-decoration:none}
 .container {width:min(1160px,92%);margin:auto}
+
 .header {position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 14px rgba(16,43,70,.08)}
 .nav {min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .logo {font-size:29px;font-weight:800;color:var(--navy);letter-spacing:-1px}
@@ -37,27 +38,44 @@ a {text-decoration:none}
 .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1675bd;color:white;padding:14px 23px;border-radius:7px;font-weight:700;white-space:nowrap}
 .btn:hover {background:#105b96;color:white}
 .menu-btn {display:none}
-.hero {position:relative;overflow:hidden;background:linear-gradient(120deg,#102b46 0%,#164d79 60%,#247db5 100%);color:#fff;padding:100px 0 92px}
-.hero:after {content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025)}
-.hero-content {position:relative;z-index:1;max-width:760px}
+
+/* HERO WITH REPAIRLINK IMAGE */
+.hero {
+  position:relative;
+  overflow:hidden;
+  background-color:#102b46;
+  background-image:
+    linear-gradient(90deg,rgba(10,35,59,.98) 0%,rgba(10,35,59,.94) 35%,rgba(10,35,59,.68) 54%,rgba(10,35,59,.12) 100%),
+    url('/assets/images/repairlink-hero-team.png');
+  background-position:center,right center;
+  background-size:cover,auto 100%;
+  background-repeat:no-repeat;
+  color:#fff;
+  padding:100px 0 92px;
+  min-height:410px;
+}
+.hero-content {position:relative;z-index:2;max-width:650px}
 .eyebrow {display:inline-block;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:30px;color:#d9edff;font-size:12px;font-weight:700;letter-spacing:1.3px}
 .hero h1 {font-size:clamp(38px,5.5vw,62px);line-height:1.08;letter-spacing:-1.7px;margin:24px 0 20px;color:white}
-.hero p {font-size:18px;line-height:1.8;color:#e0edf8;max-width:680px}
+.hero p {font-size:18px;line-height:1.8;color:#e0edf8;max-width:620px}
 .hero-actions {display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .btn-white {background:white;color:var(--navy)}
 .btn-white:hover {background:#eaf3fa;color:var(--navy)}
 .btn-outline {border:1px solid rgba(255,255,255,.65);color:white;background:transparent}
 .btn-outline:hover {background:rgba(255,255,255,.1);color:white}
+
 .trust-strip {background:#fff;padding:24px 0;border-bottom:1px solid #e8edf2}
 .trust-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .trust-item strong {display:block;color:var(--navy);font-size:15px;margin-bottom:5px}
 .trust-item span {font-size:13px;color:var(--muted)}
+
 .section {padding:78px 0}
 .section-alt {background:var(--light)}
 .section-head {text-align:center;max-width:760px;margin:0 auto 42px}
 .tag {display:inline-block;color:#1675bd;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px}
 .section-head h2 {font-size:clamp(28px,4vw,39px);color:var(--navy);line-height:1.2;margin:0 0 15px}
 .section-head p {font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+
 .service-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .service-card {background:white;border:1px solid #e5ebf1;border-radius:13px;padding:29px 25px;box-shadow:0 7px 25px rgba(16,43,70,.045);transition:.2s}
 .service-card:hover {transform:translateY(-5px);box-shadow:0 13px 30px rgba(16,43,70,.1)}
@@ -66,14 +84,17 @@ a {text-decoration:none}
 .service-card p {font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 18px}
 .service-card a {font-size:14px;font-weight:700;color:#1675bd}
 .service-card a:hover {text-decoration:underline}
+
 .steps {display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .step {text-align:center;padding:30px 22px;background:#fff;border-radius:12px;border:1px solid #e5ebf1}
 .step-number {width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;border-radius:50%;background:#e8f3fc;color:#1769aa;font-size:20px;font-weight:800}
 .step h3 {color:var(--navy);font-size:19px;margin:0 0 10px}
 .step p {color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+
 .area-panel {background:linear-gradient(120deg,#102b46,#1b5b8b);padding:48px;border-radius:16px;color:white;display:flex;align-items:center;justify-content:space-between;gap:30px}
 .area-panel h2 {font-size:30px;margin:0 0 12px;color:white}
 .area-panel p {line-height:1.8;color:#e0edf8;margin:0;max-width:650px}
+
 .about-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
 .about-copy h2 {font-size:36px;color:var(--navy);line-height:1.2;margin:0 0 18px}
 .about-copy p {line-height:1.85;color:var(--muted)}
@@ -83,9 +104,11 @@ a {text-decoration:none}
 .about-visual {background:linear-gradient(145deg,#eaf4fc,#d6e9f8);border-radius:16px;min-height:310px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px}
 .about-visual .big-mark {font-size:72px;font-weight:900;color:#1769aa;letter-spacing:-5px}
 .about-visual p {color:var(--navy);font-weight:700;font-size:17px}
+
 .cta {background:#eef5fb;text-align:center;padding:65px 20px}
 .cta h2 {font-size:34px;color:var(--navy);margin:0 0 15px}
 .cta p {color:var(--muted);line-height:1.8;max-width:680px;margin:0 auto 25px}
+
 .footer {background:#0d2339;color:#d4e0eb;padding:60px 0 22px}
 .footer .logo {color:#fff}
 .footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
@@ -97,11 +120,13 @@ a {text-decoration:none}
 .footer-bottom {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #34495d;margin-top:35px;padding-top:20px;font-size:12px;color:#aebfd0}
 .skip {position:absolute;left:-9999px}
 .skip:focus {left:10px;top:10px;background:white;padding:10px;z-index:100}
+
 @media(max-width:850px) {
  .navlinks {gap:13px}
  .navlinks a {font-size:12px}
  .nav>.btn {padding:12px 14px}
  .footer-grid {grid-template-columns:repeat(2,1fr)}
+ .hero {background-position:center,right center}
 }
 @media(max-width:650px) {
  .nav {min-height:68px;flex-wrap:wrap}
@@ -111,7 +136,19 @@ a {text-decoration:none}
  .navlinks {display:none;order:4;width:100%;padding:10px 0 18px;flex-direction:column;align-items:flex-start;gap:0}
  .navlinks.open {display:flex}
  .navlinks a {width:100%;padding:12px 4px;border-top:1px solid #edf1f5;font-size:14px}
- .hero {padding:70px 0}
+
+ .hero {
+   padding:55px 0 220px;
+   min-height:590px;
+   background-image:
+     linear-gradient(180deg,rgba(10,35,59,.98) 0%,rgba(10,35,59,.92) 48%,rgba(10,35,59,.12) 100%),
+     url('/assets/images/repairlink-hero-team.png');
+   background-position:center,center bottom;
+   background-size:cover,auto 245px;
+   background-repeat:no-repeat;
+ }
+ .hero-content {max-width:100%}
+ .hero h1 {font-size:39px}
  .hero p {font-size:16px}
  .trust-grid {grid-template-columns:1fr;gap:17px}
  .section {padding:58px 0}
@@ -197,7 +234,6 @@ a {text-decoration:none}
   </div>
 
   <div class="service-grid">
-
    <article class="service-card">
     <div class="service-icon">🔧</div>
     <h3>Plumbing</h3>
@@ -239,7 +275,6 @@ a {text-decoration:none}
     <p>Learn about fire-related cleanup, smoke residue, damaged materials, and restoration considerations.</p>
     <a href="/services/fire-damage-restoration/">Explore Fire Damage →</a>
    </article>
-
   </div>
  </div>
 </section>
