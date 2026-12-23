@@ -1,0 +1,22 @@
+REPAIRLINK BULK CORRECTION REPORT
+================================
+
+Project: repairlink.store
+Source archive: repairlink-website-main.zip
+
+Completed:
+- Updated all 281 service-area pages.
+- Replaced remaining "Request Service" header CTAs with tel:+12025550100 Call Now links.
+- Replaced old request-by-ZIP footer wording with call-oriented wording.
+- Removed public-facing Lead Smart and export-source references from service-area pages.
+- Added the RepairLink informational/referral disclosure and Disclaimer link to every service-area page footer.
+- Removed the unfinished internal legal-review note from Terms of Use.
+- Rewrote unfinished Privacy Policy configuration wording as visitor-facing policy language.
+- Preserved existing city/ZIP table contents in all supplied service-area pages that contained tables.
+- Verified no remaining Request Service CTA, Lead Smart/export reference, old ZIP-request wording, missing referral disclosure, or missing Disclaimer link across the 281 service-area pages.
+
+Source limitation:
+- The supplied New York HVAC page was truncated and contained no city/ZIP table rows or city/ZIP directory data. It has been restored as a valid service-area page with a Call Now CTA and required disclosure, without inventing city or ZIP data. The missing New York HVAC directory rows were not present in the supplied archive and therefore could not be restored from that source.
+
+Important:
+- This archive has been corrected and checked locally. It has not been pushed to GitHub or deployed to Cloudflare.
