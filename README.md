@@ -1,46 +1,68 @@
 # RepairLink Static Website
 
-A static HTML/CSS/JavaScript website for `repairlink.store`. No WordPress or build framework is required to host the generated site.
+A static HTML/CSS/JavaScript website for `https://repairlink.store/`. The deployable website files are stored directly in the repository root. There is no `site/` directory in the current GitHub deployment layout and no framework build is required.
 
 ## What's included
 
-- Home, About, Contact, Services, Service Areas, How It Works, Resources, Privacy Policy, Terms, Accessibility, Thank You, and 404 pages.
+- Home, About, Contact, Services, Service Areas, How It Works, Resources, Privacy Policy, Terms, Accessibility, Disclaimer, Thank You, and 404 pages.
 - Six main service hubs: Plumbing, HVAC, Roofing, Garage Door, Electrical, and Fire Damage Restoration.
-- 47 dedicated subservice pages (8 each for five categories and 7 for Garage Door).
-- 50 state directory pages, 25 metro city pages, and 147 neighborhood directory pages. Location directory pages are intentionally `noindex` until verified against current service/ZIP coverage.
-- Responsive CSS, accessible navigation, basic ZIP validation, metadata, canonical tags, Organization/WebSite/Service/Article/WebPage JSON-LD, robots.txt, and XML sitemap.
-- A coverage CSV template and script for creating verified service-location and neighborhood pages.
-- An optional Cloudflare Pages Function at `functions/api/lead.js` for forwarding leads to your own secure webhook.
+- Dedicated subservice pages and service-area directories.
+- Responsive CSS, accessible navigation, metadata, canonical tags, structured data, `robots.txt`, and `sitemap.xml`.
+- A coverage CSV template and a script for creating location pages from verified service-by-ZIP records.
+- An optional Cloudflare Pages Function at `functions/api/lead.js` for forwarding a form submission to a secure webhook.
 
-## Important before launch
+## Current deployment layout
 
-1. **Coverage:** The public coverage tool is ZIP-code/service based and can change. The full ZIP-level data could not be reliably extracted into this build. Do not treat the included neighborhood seed list as proof of coverage. Use your current downloaded service/ZIP spreadsheet to populate `coverage.csv`, then run `python generate_coverage_pages.py coverage.csv --output site`. Review every generated page before publishing. The included script is a starting generator; adapt its content template and add each page to the sitemap after checking unique content and actual provider capacity.
-2. **Forms:** Static HTML cannot securely store or deliver form submissions by itself. The Contact form posts to `/api/lead`. The included Cloudflare Pages Function forwards submissions only after you configure the `LEAD_WEBHOOK_URL` environment variable (and optional `LEAD_WEBHOOK_SECRET`). Without that webhook, the function returns an error and no lead is delivered. Test spam protection, consent, routing, and notifications before launch. The ZIP search currently routes the visitor to the Contact page with the ZIP query parameter; it does not query a live coverage database.
-3. **Business details:** No street address or phone number is published, as requested. Add verified business contact details only when you want them public. Do not add a fake local office or LocalBusiness schema.
-4. **Legal pages:** Privacy and Terms are starter templates, not legal advice. Update them to match your actual data recipients, retention, tracking, jurisdiction, and business operations.
-5. **Claims:** Do not claim 24/7 dispatch, licensed/insured/vetted providers, guaranteed response, fixed pricing, or service availability unless you can substantiate each claim.
-6. **SEO:** No website can guarantee a Google ranking, impressions, or leads. Submit the sitemap to Google Search Console after deployment and monitor indexing, Core Web Vitals, queries, clicks, and lead conversions.
+The production website is served from the repository root:
 
-## Deploy to Cloudflare Pages
+- `index.html`, `about/`, `services/`, `service-areas/`, and the other public folders are at the root.
+- Static assets are in `assets/`.
+- Cloudflare Pages Functions are in `functions/api/`.
 
-1. Extract the ZIP.
-2. Create a Cloudflare Pages project and upload the contents of the `site` folder (or connect a Git repository whose build output directory is `site`).
-3. For Git-based Cloudflare Pages deployment, set the build output directory to `site`; keep the root-level `functions/` folder in the repository so the lead endpoint is deployed. A pure drag-and-drop static upload will not deploy the Pages Function, so the form will not deliver leads until you deploy the function or connect another endpoint.
-4. Add `repairlink.store` as a custom domain in Cloudflare Pages and follow its DNS instructions.
-5. Test the homepage, all navigation links, mobile layout, 404 page, canonical URLs, sitemap, robots.txt, and forms.
-6. Add the property to Google Search Console and submit `https://repairlink.store/sitemap.xml`.
+For a Git-connected Cloudflare Pages project, use the repository root as the root directory, leave the build command blank, and set the build output directory to `.` (the repository root). Keep the `functions/` directory in the repository so Pages can detect the optional function.
+
+Do not set the output directory to `site` for this repository layout; that directory is not the current production source tree.
+
+## Forms and lead delivery
+
+The current Contact page uses phone links; it does not contain an HTML lead-submission form. The optional `/api/lead` Pages Function is present but will return a configuration error unless `LEAD_WEBHOOK_URL` is set in Cloudflare Pages environment variables. If a form is added later, connect it to this endpoint and test end-to-end delivery before advertising that requests are being received.
+
+Optional environment variables:
+
+- `LEAD_WEBHOOK_URL` — HTTPS endpoint you control (CRM, automation platform, or secure webhook receiver).
+- `LEAD_WEBHOOK_SECRET` — optional bearer token expected by the receiver.
+- `ALLOWED_ORIGIN` — optional; defaults to `https://repairlink.store`.
+
+Keep webhook URLs and secrets out of browser JavaScript. Configure rate limiting and spam protection before accepting public submissions. A direct static upload does not deploy the root-level Pages Function.
 
 ## Coverage workflow
 
-- Download the current service-by-ZIP coverage spreadsheet from your lead source.
-- Keep only your six target services: plumbing, HVAC, roofing, garage door, electrical, and fire damage restoration.
-- Normalize to the CSV columns in `coverage-template.csv`: `service,state_slug,city_slug,city_name,state_code,zip,neighborhoods`.
-- One row represents one service + ZIP combination. `neighborhoods` is an optional semicolon-separated list, and should only include neighborhoods that are actually within the relevant city/ZIP area.
-- Run the generator and review content. Do not mass-publish thin or near-duplicate pages. A neighborhood page should only be indexed when the service is genuinely available and the page has useful, unique local information.
+- Use only current, verified service-by-ZIP records.
+- Keep the six target services: plumbing, HVAC, roofing, garage door, electrical, and fire damage restoration.
+- Normalize rows to the columns in `coverage-template.csv`: `service,state_slug,city_slug,city_name,state_code,zip,neighborhoods`.
+- One row represents one service + ZIP combination. The optional `neighborhoods` field is a semicolon-separated list; include only neighborhoods that genuinely fall within the relevant city/ZIP area.
+- To generate pages into the current repository layout, run:
 
-## Files
+```bash
+python generate_coverage_pages.py coverage.csv --output .
+```
 
-- `site/` — deployable website.
-- `build_site.py` — regenerates the initial site.
-- `site/generate_coverage_pages.py` — generator for verified coverage rows; creates service/city and service/neighborhood pages plus a URL list.
-- `site/coverage-template.csv` — sample CSV schema only; sample rows are illustrative and not proof of coverage.
+Review every generated page for accurate location mapping, unique local value, and real provider availability. Add only approved pages to `sitemap.xml`. Do not mass-publish thin or near-duplicate pages.
+
+## Important before launch
+
+1. Confirm that the public telephone number shown in site links is controlled by RepairLink and routes as intended.
+2. Confirm actual provider capacity before publishing or promising service availability in any ZIP code.
+3. Update the Privacy Policy to match actual data recipients, retention practices, analytics, and call handling.
+4. Do not claim 24/7 dispatch, licensed/insured/vetted providers, guaranteed response, fixed pricing, or service availability unless each claim is substantiated.
+5. Test the homepage, navigation, mobile layout, 404 page, canonical URLs, sitemap, robots.txt, and all contact routes after deployment.
+6. No website can guarantee Google rankings, indexing, impressions, or leads. Monitor Search Console and verify real contact outcomes.
+
+## Source and maintenance files
+
+- Public site: repository root.
+- `functions/api/lead.js`: optional Cloudflare Pages lead webhook.
+- `generate_coverage_pages.py`: generator for verified service-location pages.
+- `coverage-template.csv`: CSV schema template.
+- `build_site.py`: legacy initial-site/package generator; it is not required for the current root-based Pages deployment.
+- `SEO-PLAN.md`: SEO implementation notes.
