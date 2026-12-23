@@ -2,7 +2,7 @@
 import argparse,csv,re
 from pathlib import Path
 p=argparse.ArgumentParser(description='Generate location pages from verified service-by-ZIP coverage')
-p.add_argument('csv_file'); p.add_argument('--output',default='site'); a=p.parse_args(); root=Path(a.output)
+p.add_argument('csv_file'); p.add_argument('--output',default='.'); a=p.parse_args(); root=Path(a.output)
 services={'plumbing':'Plumbing','hvac':'HVAC','roofing':'Roofing','garage-door':'Garage Door','electrical':'Electrical','fire-damage-restoration':'Fire Damage Restoration'}
 rows=list(csv.DictReader(open(a.csv_file,encoding='utf-8-sig'))); urls=[]
 for r in rows:
