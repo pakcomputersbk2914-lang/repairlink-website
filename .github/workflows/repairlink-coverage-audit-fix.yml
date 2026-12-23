@@ -1,0 +1,57 @@
+name: RepairLink Coverage Audit and Fix
+on:
+  push:
+    paths:
+      - ".github/workflows/repairlink-coverage-audit-fix.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Audit and correct public coverage pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("service-areas")
+          changed = []
+          checked = 0
+          for p in root.rglob("index.html"):
+              s = p.read_text(encoding="utf-8")
+              old = s
+              # Remove obsolete placeholder tracking number from public CTAs.
+              s = re.sub(r'tel:\+?12025550100', 'tel:+18884993316', s, flags=re.I)
+              # Normalize any old request CTA to the currently approved call CTA.
+              s = re.sub(
+                  r'<a([^>]*class=["\'][^"\']*\bbtn\b[^"\']*["\'][^>]*)href=["\']/contact/["\']([^>]*)>\s*Request Service\s*(?:<span>.*?</span>)?\s*</a>',
+                  r'<a\1href="tel:+18884993316"\2>Call Now <span>↗</span></a>',
+                  s, flags=re.I|re.S
+              )
+              # Public copy must not expose internal source/brand names.
+              s = re.sub(r'Lead\s*Smart[- ]listed\s+', '', s, flags=re.I)
+              s = re.sub(r'uploaded\s+Lead\s*Smart\s+export', 'available coverage records', s, flags=re.I)
+              s = re.sub(r'Lead\s*Smart\s+export', 'coverage records', s, flags=re.I)
+              if s != old:
+                  p.write_text(s, encoding="utf-8")
+                  changed.append(str(p))
+              checked += 1
+          print(f"Checked {checked} coverage pages; corrected {len(changed)}.")
+          for p in changed:
+              print("UPDATED:", p)
+          PY
+      - name: Commit corrections
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add service-areas
+            git commit -m "Audit and correct public coverage page CTAs and copy"
+            git push
+          else
+            echo "No corrections were required."
+          fi
