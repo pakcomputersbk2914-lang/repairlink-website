@@ -13,45 +13,66 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Audit and correct public coverage pages
+      - name: Audit, correct and safely remove duplicate coverage copies
+        shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          import re, shutil, sys
           root = Path("service-areas")
           changed = []
           checked = 0
           for p in root.rglob("index.html"):
               s = p.read_text(encoding="utf-8")
               old = s
-              # Remove obsolete placeholder tracking number from public CTAs.
               s = re.sub(r'tel:\+?12025550100', 'tel:+18884993316', s, flags=re.I)
-              # Normalize any old request CTA to the currently approved call CTA.
               s = re.sub(
                   r'<a([^>]*class=["\'][^"\']*\bbtn\b[^"\']*["\'][^>]*)href=["\']/contact/["\']([^>]*)>\s*Request Service\s*(?:<span>.*?</span>)?\s*</a>',
                   r'<a\1href="tel:+18884993316"\2>Call Now <span>↗</span></a>',
                   s, flags=re.I|re.S
               )
-              # Public copy must not expose internal source/brand names.
               s = re.sub(r'Lead\s*Smart[- ]listed\s+', '', s, flags=re.I)
               s = re.sub(r'uploaded\s+Lead\s*Smart\s+export', 'available coverage records', s, flags=re.I)
               s = re.sub(r'Lead\s*Smart\s+export', 'coverage records', s, flags=re.I)
+              s = re.sub(r'<Coverage information is a general guide[^>]*>', '<p>Coverage information is a general guide. Availability, provider qualifications, pricing, and scheduling are confirmed directly with the service provider.</p>', s, flags=re.I)
               if s != old:
                   p.write_text(s, encoding="utf-8")
                   changed.append(str(p))
               checked += 1
-          print(f"Checked {checked} coverage pages; corrected {len(changed)}.")
-          for p in changed:
-              print("UPDATED:", p)
+          print(f"Checked {checked} canonical coverage pages; corrected {len(changed)}.")
+          # Remove duplicate top-level service trees only after every duplicate
+          # state page is verified to have a canonical page under service-areas/.
+          services = ["electrical", "fire-damage-restoration", "garage-door", "hvac", "plumbing", "roofing"]
+          for service in services:
+              duplicate = Path(service)
+              canonical = root / service
+              if not duplicate.is_dir():
+                  continue
+              if not canonical.is_dir():
+                  sys.exit(f"SAFETY STOP: canonical directory missing: {canonical}")
+              html_files = list(duplicate.rglob("*.html"))
+              if not html_files:
+                  sys.exit(f"SAFETY STOP: no HTML pages found in {duplicate}")
+              for page in html_files:
+                  rel = page.relative_to(duplicate)
+                  target = canonical / rel
+                  if not target.is_file():
+                      sys.exit(f"SAFETY STOP: canonical page missing for {page}: {target}")
+                  source_text = page.read_text(encoding="utf-8", errors="replace")
+                  expected = f"https://repairlink.store/service-areas/{service}/"
+                  if expected not in source_text:
+                      sys.exit(f"SAFETY STOP: canonical URL not verified in {page}")
+              shutil.rmtree(duplicate)
+              print(f"Removed verified duplicate folder: {duplicate} ({len(html_files)} HTML files)")
           PY
-      - name: Commit corrections
+      - name: Commit audited site changes
         run: |
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add service-areas
-            git commit -m "Audit and correct public coverage page CTAs and copy"
+            git add -A
+            git commit -m "Audit coverage pages and remove verified duplicate paths"
             git push
           else
-            echo "No corrections were required."
+            echo "No corrections or duplicate folders found."
           fi
